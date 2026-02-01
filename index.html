@@ -4,167 +4,250 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nimo 💖 Valentine</title>
+
 <style>
-body {
- margin: 0;
- height: 100vh;
- font-family: Arial, sans-serif;
- background: linear-gradient(135deg, #ffb6d5, #ffe6f0);
- display: flex;
- align-items: center;
- justify-content: center;
- overflow: hidden;
+body{
+  margin:0;
+  height:100vh;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#ffb6d5,#ffe6f0);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
 }
-.card {
- background: white;
- padding: 35px;
- border-radius: 22px;
- text-align: center;
- width: 90%;
- max-width: 360px;
- box-shadow: 0 15px 30px rgba(0,0,0,0.25);
- z-index: 2;
+.card{
+  background:#fff;
+  padding:30px;
+  border-radius:22px;
+  text-align:center;
+  width:90%;
+  max-width:380px;
+  box-shadow:0 15px 30px rgba(0,0,0,.25);
+  animation:fadeIn .8s ease;
+  z-index:2;
 }
-h2 { margin-bottom: 10px; }
-p { color: #555; }
-.buttons {
- margin-top: 25px;
- position: relative;
- height: 80px;
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1;transform:scale(1)}
 }
-button {
- padding: 14px 34px;
- border-radius: 30px;
- border: none;
- font-size: 16px;
+.hidden{display:none}
+
+button{
+  padding:14px 30px;
+  border-radius:30px;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
 }
-#yesBtn {
- background: #ff2f7d;
- color: white;
+#yesBtn{background:#ff2f7d;color:#fff;}
+#noBtn{background:#ddd;position:absolute;left:200px;}
+.buttons{position:relative;height:80px;margin-top:25px}
+
+/* hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:22px;
+  animation:float 6s linear infinite;
 }
-#noBtn {
- background: #ddd;
- position: absolute;
- left: 200px;
+@keyframes float{
+  0%{opacity:0}
+  10%{opacity:1}
+  100%{opacity:0;transform:translateY(-110vh)}
 }
-.hint {
- font-size: 12px;
- margin-top: 10px;
- color: #999;
+
+/* gifts */
+.gift{
+  text-align:left;
+  margin:10px 0;
+  padding:10px;
+  border-radius:10px;
+  transition:.3s;
 }
-/* ❤️ Hearts */
-.heart {
- position: absolute;
- bottom: -20px;
- font-size: 22px;
- animation: float 6s linear infinite;
- opacity: 0.8;
+.gift:hover{background:#ffe6f0}
+.gift.disabled{
+  opacity:.5;
+  cursor:not-allowed;
 }
-@keyframes float {
- 0% { transform: translateY(0); opacity: 0; }
- 10% { opacity: 1; }
- 100% { transform: translateY(-110vh); opacity: 0; }
+.gift.disabled:hover{
+  animation:shake .4s;
+}
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  50%{transform:translateX(5px)}
+  75%{transform:translateX(-5px)}
+  100%{transform:translateX(0)}
+}
+
+.payBtn{
+  margin-top:15px;
+  background:#ff2f7d;
+  color:#fff;
+  width:100%;
+}
+
+/* heartbeat */
+.heartbeat{
+  font-size:50px;
+  animation:beat 1s infinite;
+}
+@keyframes beat{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+}
+
+/* confetti */
+.confetti{
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:red;
+  animation:fall 3s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(360deg);opacity:0}
 }
 </style>
 </head>
+
 <body>
-<!-- 🎵 Background music -->
-<audio autoplay loop>
-<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-</audio>
-<!-- 💖 Floating hearts -->
+
+<!-- 🎵 Music -->
+<iframe id="ytMusic" width="0" height="0"
+src="https://www.youtube.com/embed/450p7goxZqg?autoplay=0"
+allow="autoplay"></iframe>
+
 <script>
-setInterval(() => {
- const heart = document.createElement("div");
- heart.className = "heart";
- heart.innerText = "💖";
- heart.style.left = Math.random() * 100 + "vw";
- heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
- document.body.appendChild(heart);
- setTimeout(() => heart.remove(), 7000);
-}, 400);
+setInterval(()=>{
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerText="💖";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+},400);
 </script>
+
+<!-- PAGE 1 -->
 <div class="card" id="page1">
-<h2>Hey Nimo 💕</h2>
-<p>Will you be <b>my Valentine</b>? 🌹</p>
-<div class="buttons">
-<button id="yesBtn">Yes 😍</button>
-<button id="noBtn">No 🙈</button>
+  <h2 id="typing"></h2>
+  <p>Will you be <b>my Valentine</b>? 🌹</p>
+  <div class="buttons">
+    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
 </div>
-<div class="hint">No option is just for show 😈</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="page2">
+  <h2>Processing feelings… ⏳💖</h2>
 </div>
+
+<!-- PAGE 3 -->
+<div class="card hidden" id="page3">
+  <h2>Thank you for saying YES ❤️</h2>
+  <p>Choose your Valentine gift 🎁</p>
+
+  <!-- Expensive -->
+  <div class="gift disabled" onclick="unlockPrank()">💎 Diamond Ring</div>
+  <div class="gift disabled" onclick="unlockPrank()">🏡 Luxury Bungalow</div>
+  <div class="gift disabled" onclick="unlockPrank()">👜 ZARA Bags Shop</div>
+  <div class="gift disabled" onclick="unlockPrank()">⌚ CK Watch Showroom</div>
+  <div class="gift disabled" onclick="unlockPrank()">✈️ International Trip</div>
+
+  <!-- Cheap -->
+  <form id="giftForm">
+    <div class="gift"><input type="radio" name="gift" value="Bag from Atta Market" required> 🛍️ Bag from Atta Market</div>
+    <div class="gift"><input type="radio" name="gift" value="Titan Watch"> ⌚ Titan Watch</div>
+    <div class="gift"><input type="radio" name="gift" value="Teddy Bear"> 🧸 Teddy Bear</div>
+    <div class="gift"><input type="radio" name="gift" value="Chocolate Box"> 🍫 Chocolate Box</div>
+    <div class="gift"><input type="radio" name="gift" value="Love Letter"> 💌 Love Letter</div>
+
+    <button class="payBtn">Pay with GPay 💳</button>
+  </form>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card hidden" id="page4">
+  <h2>UPI PAYMENT 💳</h2>
+  <p>Amount: LOVE ❤️</p>
+  <div class="heartbeat">❤️</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="card hidden" id="page5">
+  <h1>VALENTINE CONFIRMED 🎉💖</h1>
+  <p id="finalMsg"></p>
+</div>
+
 <script>
-const noBtn = document.getElementById("noBtn");
-const yesBtn = document.getElementById("yesBtn");
-// No button runs away
-noBtn.addEventListener("mouseover", () => {
- noBtn.style.left = Math.random() * 180 + "px";
- noBtn.style.top = Math.random() * 40 + "px";
-});
-// Yes button flow
-yesBtn.addEventListener("click", () => {
- document.body.innerHTML = `
-<div style="
-   height:100vh;
-   display:flex;
-   align-items:center;
-   justify-content:center;
-   background:linear-gradient(135deg,#ff8fc7,#ffd1e8);
- ">
-<div style="
-     background:white;
-     padding:40px;
-     border-radius:22px;
-     text-align:center;
-     width:90%;
-     max-width:350px;
-     box-shadow:0 15px 30px rgba(0,0,0,0.25);
-   ">
-<h2>Processing feelings… ⏳💖</h2>
-<p>Please wait Nimo 😌</p>
-</div>
-</div>
- `;
- setTimeout(() => {
-   document.body.innerHTML = `
-<div style="
-     height:100vh;
-     display:flex;
-     align-items:center;
-     justify-content:center;
-     background:linear-gradient(135deg,#ff7eb3,#ffd6ec);
-   ">
-<div style="
-       background:white;
-       padding:40px;
-       border-radius:22px;
-       text-align:center;
-       width:90%;
-       max-width:350px;
-       box-shadow:0 20px 40px rgba(0,0,0,0.3);
-     ">
-<h1>YAY NIMO!!! 🎉💖</h1>
-<p>You just made my heart very happy 😍
-  My heart is doing the happiest little flips right now. Love you so much, my love 💕</p>
-<a href="https://wa.me/?text=I%20said%20YES%20to%20being%20your%20Valentine%20💖"
-          target="_blank"
-          style="
-            display:inline-block;
-            margin-top:20px;
-            background:#25D366;
-            color:white;
-            padding:14px 25px;
-            border-radius:30px;
-            text-decoration:none;
-            font-size:15px;
-          ">
-          💬 Send this on WhatsApp
-</a>
-</div>
-</div>
-   `;
- }, 2000);
-});
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const iframe=document.getElementById("ytMusic");
+
+noBtn.onmouseover=()=>{
+ noBtn.style.left=Math.random()*180+"px";
+ noBtn.style.top=Math.random()*40+"px";
+};
+
+yesBtn.onclick=()=>{
+ iframe.src=iframe.src.replace("autoplay=0","autoplay=1");
+ page1.classList.add("hidden");
+ page2.classList.remove("hidden");
+ setTimeout(()=>{
+  page2.classList.add("hidden");
+  page3.classList.remove("hidden");
+ },2000);
+};
+
+/* prank unlock */
+function unlockPrank(){
+ alert("🔐 Unlocking gift…");
+ setTimeout(()=>{
+   alert("😂 System Error!\nAukat detected!\nPlease choose love ❤️");
+ },1200);
+}
+
+giftForm.onsubmit=e=>{
+ e.preventDefault();
+ const gift=document.querySelector("input[name=gift]:checked").value;
+ page3.classList.add("hidden");
+ page4.classList.remove("hidden");
+
+ setTimeout(()=>{
+  page4.classList.add("hidden");
+  page5.classList.remove("hidden");
+  finalMsg.innerHTML=`🎁 You chose <b>${gift}</b><br>Love > Money ❤️`;
+  confettiBlast();
+ },2500);
+};
+
+// typing
+const text="Hey Nimo 💕";
+let i=0;
+setInterval(()=>{
+ if(i<text.length){
+  typing.innerHTML+=text.charAt(i);
+  i++;
+ }
+},150);
+
+// confetti
+function confettiBlast(){
+ for(let i=0;i<150;i++){
+  const c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+  c.style.animationDuration=(Math.random()*2+2)+"s";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),4000);
+ }
+}
 </script>
+
 </body>
 </html>
