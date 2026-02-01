@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nimo 💖 Valentine</title>
+<style>
+body {
+ margin: 0;
+ height: 100vh;
+ font-family: Arial, sans-serif;
+ background: linear-gradient(135deg, #ffb6d5, #ffe6f0);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ overflow: hidden;
+}
+.card {
+ background: white;
+ padding: 35px;
+ border-radius: 22px;
+ text-align: center;
+ width: 90%;
+ max-width: 360px;
+ box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+ z-index: 2;
+}
+h2 { margin-bottom: 10px; }
+p { color: #555; }
+.buttons {
+ margin-top: 25px;
+ position: relative;
+ height: 80px;
+}
+button {
+ padding: 14px 34px;
+ border-radius: 30px;
+ border: none;
+ font-size: 16px;
+}
+#yesBtn {
+ background: #ff2f7d;
+ color: white;
+}
+#noBtn {
+ background: #ddd;
+ position: absolute;
+ left: 200px;
+}
+.hint {
+ font-size: 12px;
+ margin-top: 10px;
+ color: #999;
+}
+/* ❤️ Hearts */
+.heart {
+ position: absolute;
+ bottom: -20px;
+ font-size: 22px;
+ animation: float 6s linear infinite;
+ opacity: 0.8;
+}
+@keyframes float {
+ 0% { transform: translateY(0); opacity: 0; }
+ 10% { opacity: 1; }
+ 100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<!-- 🎵 Background music -->
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+<!-- 💖 Floating hearts -->
+<script>
+setInterval(() => {
+ const heart = document.createElement("div");
+ heart.className = "heart";
+ heart.innerText = "💖";
+ heart.style.left = Math.random() * 100 + "vw";
+ heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+ document.body.appendChild(heart);
+ setTimeout(() => heart.remove(), 7000);
+}, 400);
+</script>
+<div class="card" id="page1">
+<h2>Hey Nimo 💕</h2>
+<p>Will you be <b>my Valentine</b>? 🌹</p>
+<div class="buttons">
+<button id="yesBtn">Yes 😍</button>
+<button id="noBtn">No 🙈</button>
+</div>
+<div class="hint">No option is just for show 😈</div>
+</div>
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+// No button runs away
+noBtn.addEventListener("mouseover", () => {
+ noBtn.style.left = Math.random() * 180 + "px";
+ noBtn.style.top = Math.random() * 40 + "px";
+});
+// Yes button flow
+yesBtn.addEventListener("click", () => {
+ document.body.innerHTML = `
+<div style="
+   height:100vh;
+   display:flex;
+   align-items:center;
+   justify-content:center;
+   background:linear-gradient(135deg,#ff8fc7,#ffd1e8);
+ ">
+<div style="
+     background:white;
+     padding:40px;
+     border-radius:22px;
+     text-align:center;
+     width:90%;
+     max-width:350px;
+     box-shadow:0 15px 30px rgba(0,0,0,0.25);
+   ">
+<h2>Processing feelings… ⏳💖</h2>
+<p>Please wait Nimo 😌</p>
+</div>
+</div>
+ `;
+ setTimeout(() => {
+   document.body.innerHTML = `
+<div style="
+     height:100vh;
+     display:flex;
+     align-items:center;
+     justify-content:center;
+     background:linear-gradient(135deg,#ff7eb3,#ffd6ec);
+   ">
+<div style="
+       background:white;
+       padding:40px;
+       border-radius:22px;
+       text-align:center;
+       width:90%;
+       max-width:350px;
+       box-shadow:0 20px 40px rgba(0,0,0,0.3);
+     ">
+<h1>YAY NIMO!!! 🎉💖</h1>
+<p>You just made my heart very happy 😍
+  My heart is doing the happiest little flips right now. Love you so much, my love 💕</p>
+<a href="https://wa.me/?text=I%20said%20YES%20to%20being%20your%20Valentine%20💖"
+          target="_blank"
+          style="
+            display:inline-block;
+            margin-top:20px;
+            background:#25D366;
+            color:white;
+            padding:14px 25px;
+            border-radius:30px;
+            text-decoration:none;
+            font-size:15px;
+          ">
+          💬 Send this on WhatsApp
+</a>
+</div>
+</div>
+   `;
+ }, 2000);
+});
+</script>
+</body>
+</html>
